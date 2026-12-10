@@ -2,7 +2,8 @@
   "brand": "Apple",
   "model": "iPhone Duo",
   "storage": [
-    "512GB"
+    "512GB",
+    "1TB"
   ],
   "colours": [],
   "ram": [],
@@ -13,8 +14,8 @@
   ],
   "availability": "On request",
   "visible": true,
-  "description": "",
   "image": "",
+  "description": "",
   "needs_review": true,
   "review_note": "Add the colours (and any other storage sizes) you offer for this model."
 }
