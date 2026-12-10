@@ -76,3 +76,4 @@ Filters appear automatically once at least two different values exist. For examp
 **Not listed yet:** Samsung, Xiaomi and Huawei phone models. They appear in the configurator as "no models listed yet" until they're added in the editor. Tablets and Other Technology have no products yet.
 
 **For every product:** stock status and condition are set to "On request" and blank. Nothing from the historical stock list is assumed to be available now.
+
