@@ -1,0 +1,21 @@
+{
+  "brand": "Apple",
+  "model": "iPhone 17",
+  "storage": [
+    "256GB",
+    "512GB",
+    "1TB"
+  ],
+  "colours": [],
+  "ram": [],
+  "conditions": [
+    "Brand New",
+    "Pre-owned"
+  ],
+  "availability": "On request",
+  "visible": true,
+  "image": "",
+  "description": "",
+  "needs_review": false,
+  "review_note": ""
+}
