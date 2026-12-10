@@ -2,7 +2,7 @@
 # Saving here commits to GitHub; Netlify then rebuilds data/catalogue.json and redeploys.
 backend:
   name: github
-  repo: OWNER/REPO # ← set to the GitHub repo, e.g. DevDarnell/sainttech
+  repo: aaronsingh01/SAINTTECH # ← set to the GitHub repo, e.g. DevDarnell/sainttech
   branch: main
 
 site_url: https://sainttech.co.za
