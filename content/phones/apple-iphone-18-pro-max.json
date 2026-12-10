@@ -1,0 +1,20 @@
+{
+  "brand": "Apple",
+  "model": "iPhone 18 Pro Max",
+  "storage": [
+    "256GB"
+  ],
+  "colours": [],
+  "ram": [],
+  "conditions": [
+    "Brand New",
+    "Pre-owned",
+    "Open Box"
+  ],
+  "availability": "On request",
+  "visible": true,
+  "description": "",
+  "image": "",
+  "needs_review": true,
+  "review_note": "Add the colours (and any other storage sizes) you offer for this model."
+}

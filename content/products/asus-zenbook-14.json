@@ -1,0 +1,19 @@
+{
+  "name": "ZenBook 14",
+  "brand": "ASUS",
+  "category": "Laptops",
+  "processor": "Intel Core Ultra 9 285H",
+  "ram": "32GB DDR5",
+  "storage": "1TB NVMe SSD",
+  "display": "",
+  "operating_system": "",
+  "notes": "",
+  "condition": "",
+  "availability": "On request",
+  "visible": false,
+  "description": "",
+  "images": [],
+  "enquiry_note": "",
+  "needs_review": true,
+  "review_note": "Verify the remaining specifications (display, etc.) before showing it."
+}

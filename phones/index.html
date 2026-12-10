@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smartphone configurator — SAINT Tech</title>
+<meta name="description" content="Choose your smartphone's brand, model, storage, colour and condition, then get pricing and availability from SAINT Tech on WhatsApp.">
+<meta name="theme-color" content="#0A0D0B">
+<link rel="icon" href="/assets/img/mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/shop.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav glass" aria-label="Main">
+  <a class="brand" href="/"><img src="/assets/img/mark.webp" alt="" width="30" height="30">SAINT Tech</a>
+  <ul id="nav-links">
+    <li><a href="/#shop">Shop</a></li>
+    <li><a href="/phones/" aria-current="page">Phones</a></li>
+    <li><a href="/#supply">What we supply</a></li>
+    <li><a href="/#serve">Who we serve</a></li>
+    <li><a href="/#mission">Our mission</a></li>
+    <li><a href="/#request">Request a quote</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="btn btn-lime" href="/#request" data-wa><span class="hide-sm">Enquire on </span>WhatsApp</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main" class="cfg-page dark">
+  <div class="wrap">
+    <div class="cfg-head">
+      <p class="kicker">Smartphone configurator</p>
+      <h1 class="h2">Build your phone. Get the price on WhatsApp.</h1>
+      <p class="lede">Choose the brand, model and options you want. We reply with pricing and availability. Only the options a model actually comes in are shown.</p>
+    </div>
+
+    <div class="cfg-grid">
+      <div class="cfg-steps" id="cfg-steps" aria-live="polite">
+        <p class="cfg-note">Loading phones…</p>
+      </div>
+
+      <aside class="cfg-summary glass" aria-label="Your configuration">
+        <div class="cfg-phone" id="cfg-phone" aria-hidden="true"></div>
+        <h2>Your configuration</h2>
+        <dl class="cfg-rows" id="cfg-rows"></dl>
+        <a class="btn btn-lime" id="cfg-wa" target="_blank" rel="noopener" hidden>Enquire on WhatsApp</a>
+        <p class="cfg-note" id="cfg-hint">Choose a brand and model to start.</p>
+        <p class="cfg-msg" id="cfg-msg" aria-label="Message preview"></p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="/assets/img/logo.webp" alt="SAINT Tech" width="220" height="24" loading="lazy">
+    <p class="contact" id="contact" hidden></p>
+    <p>Business technology supply &amp; procurement. A SAINT Industries (Pty) Ltd company. © <span id="year"></span></p>
+    <p class="legal-links"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a></p>
+  </div>
+</footer>
+
+<script src="/assets/js/contact.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/phones.js"></script>
+</body>
+</html>

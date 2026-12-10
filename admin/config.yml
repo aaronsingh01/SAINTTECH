@@ -1,0 +1,129 @@
+# SAINT Tech product editor (Sveltia CMS). Open https://sainttech.co.za/admin/
+# Saving here commits to GitHub; Netlify then rebuilds data/catalogue.json and redeploys.
+backend:
+  name: github
+  repo: OWNER/REPO # ← set to the GitHub repo, e.g. DevDarnell/sainttech
+  branch: main
+
+site_url: https://sainttech.co.za
+display_url: https://sainttech.co.za
+logo_url: /assets/img/mark.webp
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+# Uploaded photos are converted to WebP and scaled down so product images stay fast.
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    description: Laptops, audio, accessories and components. Phones with storage/colour options go under Phone models.
+    folder: content/products
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: "{{brand}}-{{name}}"
+    summary: "{{brand}} {{name}} · {{availability}}{{visible | ternary('', ' · hidden')}}"
+    sortable_fields: [name, brand, category, availability]
+    view_filters:
+      - { label: Needs review, field: needs_review, pattern: true }
+      - { label: Hidden from website, field: visible, pattern: false }
+    view_groups:
+      - { label: Category, field: category }
+      - { label: Brand, field: brand }
+    fields:
+      - { name: name, label: Model name, widget: string, hint: "e.g. Latitude 5550. Keep different configurations as separate products." }
+      - { name: brand, label: Brand, widget: relation, collection: settings, file: taxonomies, value_field: "{{brands.*.name}}", search_fields: ["{{brands.*.name}}"], display_fields: ["{{brands.*.name}}"], required: false }
+      - { name: category, label: Category, widget: relation, collection: settings, file: taxonomies, value_field: "{{categories.*.name}}", search_fields: ["{{categories.*.name}}"], display_fields: ["{{categories.*.name}}"] }
+      - { name: processor, label: Processor, widget: string, required: false }
+      - { name: ram, label: RAM, widget: string, required: false, hint: "e.g. 16GB DDR5" }
+      - { name: storage, label: Storage, widget: string, required: false, hint: "e.g. 512GB NVMe SSD" }
+      - { name: display, label: Display, widget: string, required: false, hint: 'e.g. 15.6" FHD touchscreen' }
+      - { name: operating_system, label: Operating system, widget: string, required: false }
+      - { name: notes, label: Other details, widget: string, required: false, hint: "Short extra detail shown on the product, e.g. colour or compatibility." }
+      - { name: condition, label: Condition, widget: relation, collection: settings, file: taxonomies, value_field: "{{conditions.*.name}}", search_fields: ["{{conditions.*.name}}"], display_fields: ["{{conditions.*.name}}"], required: false }
+      - { name: availability, label: Availability, widget: select, options: ["On request", "Available", "Unavailable", "Discontinued"], default: "On request", hint: "Discontinued products are removed from the website." }
+      - { name: visible, label: Show on website, widget: boolean, default: true }
+      - { name: images, label: Photos, widget: list, required: false, field: { name: image, label: Photo, widget: image }, hint: "The first photo is the main one." }
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: enquiry_note, label: Extra line in WhatsApp message, widget: string, required: false }
+      - { name: needs_review, label: Needs review, widget: boolean, default: false, hint: "Internal flag. Not shown on the website." }
+      - { name: review_note, label: What still needs checking, widget: text, required: false, hint: "Internal note. Not shown on the website." }
+
+  - name: phones
+    label: Phone models
+    label_singular: Phone model
+    description: Models for the smartphone configurator. Leave RAM empty for phones where customers don't choose RAM (e.g. iPhone).
+    folder: content/phones
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: model
+    slug: "{{brand}}-{{model}}"
+    summary: "{{brand}} {{model}} · {{availability}}{{visible | ternary('', ' · hidden')}}"
+    view_filters:
+      - { label: Needs review, field: needs_review, pattern: true }
+    view_groups:
+      - { label: Brand, field: brand }
+    fields:
+      - { name: brand, label: Brand, widget: relation, collection: settings, file: taxonomies, value_field: "{{brands.*.name}}", search_fields: ["{{brands.*.name}}"], display_fields: ["{{brands.*.name}}"] }
+      - { name: model, label: Model, widget: string }
+      - { name: storage, label: Storage options, widget: list, field: { name: size, label: Size, widget: string }, hint: "e.g. 256GB" }
+      - name: colours
+        label: Colours
+        widget: list
+        required: false
+        summary: "{{fields.name}}"
+        fields:
+          - { name: name, label: Colour name, widget: string }
+          - { name: hex, label: Swatch colour, widget: color, default: "#8a918c" }
+      - { name: ram, label: RAM options, widget: list, required: false, field: { name: size, label: Size, widget: string }, hint: "Leave empty if customers don't choose RAM." }
+      - { name: conditions, label: Conditions offered, widget: relation, collection: settings, file: taxonomies, value_field: "{{conditions.*.name}}", search_fields: ["{{conditions.*.name}}"], display_fields: ["{{conditions.*.name}}"], multiple: true, required: false }
+      - { name: availability, label: Availability, widget: select, options: ["On request", "Available", "Unavailable", "Discontinued"], default: "On request" }
+      - { name: visible, label: Show on website, widget: boolean, default: true }
+      - { name: image, label: Photo, widget: image, required: false }
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: needs_review, label: Needs review, widget: boolean, default: false }
+      - { name: review_note, label: What still needs checking, widget: text, required: false }
+
+  - name: settings
+    label: Brands, categories & conditions
+    files:
+      - name: taxonomies
+        label: Brands, categories & conditions
+        file: content/settings/taxonomies.json
+        format: json
+        fields:
+          - name: brands
+            label: Brands
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Brand name, widget: string }
+              - { name: phones, label: Show in the phone configurator, widget: boolean, default: false }
+          - name: categories
+            label: Categories
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Category name, widget: string }
+          - name: conditions
+            label: Conditions
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Condition, widget: string }
+              - { name: note, label: Short explanation, widget: string, required: false }

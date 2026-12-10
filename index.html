@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAINT Tech — Business Technology Supply & Procurement</title>
+<meta name="description" content="SAINT Tech sources and supplies business laptops, smartphones, computers, equipment and accessories from leading brands — around your requirements, budget and intended use. Enquire on WhatsApp.">
+<meta name="theme-color" content="#0A0D0B">
+<link rel="icon" href="/assets/img/mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/shop.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav glass" aria-label="Main">
+  <a class="brand" href="#top"><img src="/assets/img/mark.webp" alt="" width="30" height="30">SAINT Tech</a>
+  <ul id="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="/phones/">Phones</a></li>
+    <li><a href="#supply">What we supply</a></li>
+    <li><a href="#serve">Who we serve</a></li>
+    <li><a href="#mission">Our mission</a></li>
+    <li><a href="#request">Request a quote</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="btn btn-lime" href="#request" data-wa><span class="hide-sm">Enquire on </span>WhatsApp</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="hero" id="top">
+    <div class="hero-copy">
+      <img class="hero-logo" src="/assets/img/logo.webp" alt="SAINT Tech" width="520" height="57">
+      <h1><span class="line"><span>Technology supply,</span></span><span class="line"><span>made practical.</span></span></h1>
+      <p class="hero-sub">Business laptops, smartphones, equipment and accessories from leading brands — sourced around your requirements, budget and intended use.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lime" href="#shop">Browse products</a>
+        <a class="btn btn-ghost" href="/phones/">Configure a smartphone</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="/assets/img/hero-workstation.webp" alt="A business workstation with laptops, a monitor and accessories overlooking a city at dusk" fetchpriority="high">
+      <div class="pipe glass" role="img" aria-label="How SAINT Tech works: your requirement, then sourcing, then supply">
+        <div class="pipe-head"><strong>Corporate technology procurement</strong><span>A straightforward way to source equipment</span></div>
+        <div class="pipe-track"><span class="pipe-fill"></span><span class="pipe-orb"></span></div>
+        <ol class="pipe-steps">
+          <li><b>Requirement</b><span>What it needs to do</span></li>
+          <li><b>Sourcing</b><span>Matched across leading brands</span></li>
+          <li><b>Supply</b><span>Ready for its intended use</span></li>
+        </ol>
+      </div>
+    </div>
+  </header>
+
+  <section class="shop dark" id="shop" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="shop-cats">
+        <a class="shop-cat" href="#shop" data-cat="Laptops"><img src="/assets/img/supply-laptop-tower.webp" alt="" loading="lazy" width="900" height="770"><span><b>Laptops &amp; computers</b><small>Dell Latitude &amp; Pro, ThinkPad and more</small></span></a>
+        <a class="shop-cat" href="/phones/"><img src="/assets/img/vision-desk.webp" alt="" loading="lazy" width="1024" height="576" style="object-position:82% 70%"><span><b>Smartphones</b><small>Choose storage, colour and condition</small></span></a>
+        <a class="shop-cat" href="#shop" data-cat="Accessories|Computer Components"><img src="/assets/img/accessories-flatlay.webp" alt="" loading="lazy" width="1000" height="800"><span><b>Accessories &amp; components</b><small>RAM, bags, docks and more</small></span></a>
+      </div>
+
+      <div class="shop-head">
+        <div>
+          <p class="kicker">The range</p>
+          <h2 class="h2" id="shop-title">Shop business technology.</h2>
+          <p class="shop-lede">Prices on request. Every product has a one-tap WhatsApp enquiry with its specifications filled in.</p>
+        </div>
+        <label class="shop-search">Search products
+          <input type="search" id="shop-q" placeholder="e.g. Latitude, i7, 32GB" autocomplete="off" maxlength="60">
+        </label>
+      </div>
+
+      <div class="shop-tabs" id="shop-tabs" role="group" aria-label="Product categories"></div>
+
+      <div class="shop-body">
+        <aside class="shop-filters glass" id="shop-filters" aria-label="Filters">
+          <div class="shop-filters-head"><b>Filters</b><button type="button" class="link-btn" id="shop-clear">Clear all</button></div>
+          <div id="shop-facets"></div>
+        </aside>
+        <div class="shop-results">
+          <p class="shop-count" id="shop-count" aria-live="polite">Loading products…</p>
+          <ul class="shop-grid" id="shop-grid"></ul>
+          <noscript><p class="shop-count">The product list needs JavaScript. You can still <a href="#request">request a quote</a>.</p></noscript>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="pd-name">
+      <div class="pd">
+        <button type="button" class="pd-close" id="pd-close" aria-label="Close product details">×</button>
+        <div class="pd-media" id="pd-media"></div>
+        <div class="pd-info">
+          <p class="pd-brand" id="pd-brand"></p>
+          <h3 id="pd-name"></h3>
+          <p class="pd-badges" id="pd-badges"></p>
+          <p class="pd-desc" id="pd-desc"></p>
+          <dl class="pd-specs" id="pd-specs"></dl>
+          <div class="pd-actions">
+            <a class="btn btn-lime" id="pd-wa" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+            <a class="btn btn-ghost" id="pd-config" hidden>Choose storage, colour &amp; condition</a>
+          </div>
+          <div class="pd-related" id="pd-related"></div>
+        </div>
+      </div>
+    </dialog>
+  </section>
+
+  <section class="light" id="about">
+    <div class="wrap about">
+      <div class="about-text">
+        <p class="kicker">About SAINT Tech</p>
+        <h2 class="h2">Reliable equipment, without the complexity of sourcing it yourself.</h2>
+        <p class="muted">SAINT Tech is a South African technology supply and procurement business operating under SAINT Industries (Pty) Ltd.</p>
+        <p class="muted">We supply business laptops, computers, technology equipment and accessories to businesses and individuals — with a focus on business-grade computing.</p>
+      </div>
+      <div class="about-photo"><img src="/assets/img/about-boardroom.webp" alt="A team reviewing work on laptops around a boardroom table" loading="lazy"></div>
+    </div>
+
+    <div class="wrap" id="supply">
+      <div class="offer">
+        <div class="offer-photo"><img src="/assets/img/supply-laptop-tower.webp" alt="A business laptop beside a compact desktop tower, keyboard and mouse" loading="lazy"></div>
+        <div>
+          <p class="kicker">What we supply</p>
+          <h2 class="h2">Sourcing and supply of business-grade computing.</h2>
+          <ul class="offer-list" style="margin-top:36px">
+            <li><h3>Business laptops &amp; computers</h3><p class="muted">Business-grade equipment from recognised brands, specified for how your team actually works.</p></li>
+            <li><h3>Equipment &amp; accessories</h3><p class="muted">Monitors, docks, headsets, storage, keyboards and more — sourced in line with your requirements.</p></li>
+            <li>
+              <h3>Flexible sourcing</h3>
+              <p class="muted">New, or professionally sourced refurbished and pre-owned options — chosen around your requirements, budget and intended use.</p>
+              <div class="conditions" aria-label="Available conditions"><span>New</span><span>Refurbished</span><span>Pre-owned</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accessories">
+        <img src="/assets/img/accessories-flatlay.webp" alt="Laptop, keyboard, mouse, headset, docking station, cables and drives laid out on a desk" loading="lazy">
+        <div>
+          <h3>The right equipment for the intended use.</h3>
+          <p class="muted">Tell us what the technology needs to do and we'll source the laptops, peripherals and accessories that fit — not just what's on the shelf.</p>
+          <em>Clear requirement. Practical sourcing. Suitable equipment.</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="serve" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Who we serve</p>
+      <h2 class="h2">Teams and individuals who need technology that works.</h2>
+      <div class="serve">
+        <figure>
+          <img src="/assets/img/serve-businesses.webp" alt="Three colleagues working together on laptops in a bright office" loading="lazy">
+          <figcaption><h3>Businesses</h3><p class="muted">Teams seeking quality, business-grade computing equipment — from a single replacement to a full rollout.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/serve-individuals.webp" alt="A professional working on a laptop in a home office" loading="lazy">
+          <figcaption><h3>Individuals</h3><p class="muted">People seeking quality technology suited to their requirements, whether for work, study or business on the side.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" id="brands">
+    <div class="wrap">
+      <p class="kicker">Leading technology brands</p>
+      <h2 class="h2">Recognised names across business computing.</h2>
+      <div class="brands-row" aria-label="Dell, Apple, Lenovo, HP, Microsoft and more">
+        <span>Dell</span><span>Apple</span><span>Lenovo</span><span>HP</span><span>Microsoft</span><span class="more">+ more</span>
+      </div>
+      <p class="note">Product availability depends on stock availability and customer requirements.</p>
+    </div>
+  </section>
+
+  <section class="vision dark" id="mission">
+    <img src="/assets/img/vision-desk.webp" alt="" loading="lazy">
+    <div class="wrap">
+      <p class="kicker">Our vision</p>
+      <h2 class="vision-statement">To provide access to quality technology from leading brands.</h2>
+      <div class="mission">
+        <div>
+          <p class="kicker">Our mission</p>
+          <p>To source technology around customer requirements, budget and intended use — while keeping procurement straightforward.</p>
+        </div>
+        <ol>
+          <li class="glass">Understand</li>
+          <li class="glass">Source</li>
+          <li class="glass">Simplify</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="request dark" id="request">
+    <div class="wrap">
+      <p class="kicker">Request a quote</p>
+      <h2 class="h2">Tell us the three essentials. We'll handle the sourcing.</h2>
+      <div class="request-grid">
+        <form name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="quote">
+          <input type="hidden" name="form-name" value="quote">
+          <textarea name="enquiry" id="enquiry" hidden></textarea>
+          <input type="hidden" name="subject" id="subject">
+          <input type="hidden" name="items" id="items">
+          <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+          <fieldset>
+            <legend><i>01</i>Requirements</legend>
+            <div class="chips" role="group" aria-label="What do you need?">
+              <label class="chip"><input type="checkbox" value="business laptops"><span>Business laptops</span></label>
+              <label class="chip"><input type="checkbox" value="desktop computers"><span>Desktop computers</span></label>
+              <label class="chip"><input type="checkbox" value="monitors"><span>Monitors</span></label>
+              <label class="chip"><input type="checkbox" value="accessories"><span>Accessories</span></label>
+              <label class="chip"><input type="checkbox" value="other equipment"><span>Something else</span></label>
+            </div>
+            <div class="row">
+              <label>How many?<input type="number" name="quantity" id="quantity" min="1" inputmode="numeric" placeholder="e.g. 5"></label>
+              <label>Condition
+                <select name="condition" id="condition">
+                  <option value="">Choose a condition</option>
+                  <option value="new">New</option>
+                  <option value="refurbished">Refurbished</option>
+                  <option value="pre-owned">Pre-owned</option>
+                  <option value="open to new, refurbished or pre-owned">Open to options</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><i>02</i>Budget</legend>
+            <label>Budget per item
+              <select name="budget" id="budget">
+                <option value="">Choose a range</option>
+                <option>Under R10,000</option>
+                <option>R10,000 – R20,000</option>
+                <option>R20,000 – R35,000</option>
+                <option>Over R35,000</option>
+                <option value="flexible">Not sure yet</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend><i>03</i>Intended use</legend>
+            <label>What will it be used for?
+              <select name="use" id="use">
+                <option value="">Choose a use</option>
+                <option>general office work</option>
+                <option>design and creative work</option>
+                <option>development and engineering</option>
+                <option>travel and field work</option>
+                <option>study and education</option>
+                <option>something else</option>
+              </select>
+            </label>
+            <label>Anything else we should know? (optional)<textarea name="notes" placeholder="Preferred brand, specs, delivery timeline…"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend><i>04</i>Your details</legend>
+            <div class="row">
+              <label>Name<input name="name" required autocomplete="name"></label>
+              <label>Company (optional)<input name="company" autocomplete="organization"></label>
+            </div>
+            <div class="row">
+              <label>Email<input type="email" name="email" required autocomplete="email"></label>
+              <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="summary glass" aria-live="polite">
+          <h3>Your request</h3>
+          <p class="summary-text empty" id="summary">Choose what you need and your request will build here.</p>
+          <dl>
+            <dt>Requirements</dt><dd id="s-req">—</dd>
+            <dt>Budget</dt><dd id="s-budget">—</dd>
+            <dt>Intended use</dt><dd id="s-use">—</dd>
+          </dl>
+          <button class="btn btn-lime" type="submit" form="quote">Send enquiry by email</button>
+          <button class="btn btn-ghost" type="button" id="wa-btn" hidden>Send on WhatsApp</button>
+          <p class="status" id="status" role="status"></p>
+          <p class="fine">By sending, you agree that SAINT Tech may use these details to respond to your request. Read our <a href="/privacy/">Privacy Policy</a>.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="/assets/img/logo.webp" alt="SAINT Tech" width="220" height="24" loading="lazy">
+    <p class="contact" id="contact" hidden></p>
+    <p>Business technology supply &amp; procurement. A SAINT Industries (Pty) Ltd company. © <span id="year"></span></p>
+    <p class="legal-links"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a></p>
+  </div>
+</footer>
+
+<script src="/assets/js/contact.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/shop.js" defer></script>
+<script>
+(() => {
+  const form = document.getElementById('quote');
+  const chips = [...form.querySelectorAll('.chip input')];
+  const $ = id => document.getElementById(id);
+  const out = { text: $('summary'), req: $('s-req'), budget: $('s-budget'), use: $('s-use'), status: $('status') };
+
+  const listJoin = items => items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+  const capitalise = text => text.charAt(0).toUpperCase() + text.slice(1);
+
+  // Current selections, refreshed by render() and reused by the summary panel and the enquiry message.
+  let spec;
+
+  function readSpec() {
+    const items = chips.filter(c => c.checked).map(c => c.value);
+    const qty = $('quantity').value;
+    const budget = $('budget').value;
+    return {
+      items, qty, budget,
+      condition: $('condition').value,
+      use: $('use').value,
+      requirement: items.length ? `${qty ? qty + ' × ' : ''}${listJoin(items)}` : '',
+      budgetLabel: !budget ? '' : budget === 'flexible' ? 'Not sure yet' : `${budget} each`
+    };
+  }
+
+  function render() {
+    spec = readSpec();
+    $('items').value = spec.items.join(', ');
+
+    out.req.textContent = spec.requirement || '—';
+    out.budget.textContent = spec.budgetLabel || '—';
+    out.use.textContent = spec.use || '—';
+
+    if (!spec.items.length) {
+      out.text.textContent = 'Choose what you need and your request will build here.';
+      out.text.classList.add('empty');
+      return;
+    }
+    let sentence = `${spec.qty ? spec.qty + ' ' : ''}${listJoin(spec.items)}`;
+    if (spec.condition) sentence += `, ${spec.condition}`;
+    if (spec.use) sentence += `, for ${spec.use}`;
+    if (spec.budget && spec.budget !== 'flexible') sentence += `, around ${spec.budget} each`;
+    out.text.textContent = capitalise(sentence) + '.';
+    out.text.classList.remove('empty');
+  }
+
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+  render();
+
+  function hasItems() {
+    if (chips.some(c => c.checked)) return true;
+    out.status.className = 'status err';
+    out.status.textContent = 'Choose at least one item under Requirements.';
+    chips[0].focus();
+    return false;
+  }
+
+  // One message for both channels: the body of the enquiry email and the WhatsApp text.
+  function enquiryMessage() {
+    const data = new FormData(form);
+    const field = key => data.get(key).trim();
+    const specLines = [
+      ['Items', spec.requirement], ['Condition', spec.condition], ['Budget', spec.budgetLabel],
+      ['Intended use', spec.use], ['Notes', field('notes')]
+    ].filter(([, value]) => value).map(([label, value]) => `${label}: ${capitalise(value)}`);
+    const signOff = [[field('name'), field('company')], [field('email'), field('phone')]]
+      .map(parts => parts.filter(Boolean).join(', ')).filter(Boolean);
+    return [
+      'Hi SAINT Tech,', '', 'I’d like a quote for the following:', '', ...specLines,
+      ...(signOff.length ? ['', 'Regards,', ...signOff] : [])
+    ].join('\n');
+  }
+
+  const waNumber = CONTACT.whatsapp.replace(/\D/g, '');
+  const waLink = text => `https://wa.me/${waNumber}${text ? '?text=' + encodeURIComponent(text) : ''}`;
+
+  if (waNumber) {
+    $('wa-btn').hidden = false;
+    $('wa-btn').addEventListener('click', () => {
+      if (!hasItems()) return;
+      window.open(waLink(enquiryMessage()), '_blank', 'noopener');
+      out.status.className = 'status ok';
+      out.status.textContent = 'WhatsApp opened with your request. Press send there to finish.';
+    });
+  }
+
+  const contactLinks = [
+    CONTACT.email && `<a href="mailto:${CONTACT.email}">${CONTACT.email}</a>`,
+    waNumber && `<a href="tel:+${waNumber}">${CONTACT.display || '+' + waNumber}</a>`,
+    waNumber && `<a href="${waLink('Hi SAINT Tech, ')}" target="_blank" rel="noopener">WhatsApp</a>`
+  ].filter(Boolean);
+  if (contactLinks.length) {
+    $('contact').innerHTML = contactLinks.join('');
+    $('contact').hidden = false;
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!hasItems()) return;
+    $('enquiry').value = enquiryMessage();
+    $('subject').value = `Quote enquiry: ${spec.requirement} (${new FormData(form).get('name').trim()})`;
+    out.status.className = 'status';
+    out.status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+      if (!res.ok) throw new Error(res.status);
+      out.status.className = 'status ok';
+      out.status.textContent = 'Enquiry sent. We’ll be in touch with options.';
+      form.reset();
+      render();
+    } catch {
+      out.status.className = 'status err';
+      out.status.textContent = 'Enquiry not sent. Check your connection and try again.';
+    }
+  });
+
+  $('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

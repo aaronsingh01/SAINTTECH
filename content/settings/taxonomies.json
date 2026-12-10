@@ -1,0 +1,85 @@
+{
+  "brands": [
+    {
+      "name": "Dell",
+      "phones": false
+    },
+    {
+      "name": "Lenovo",
+      "phones": false
+    },
+    {
+      "name": "ASUS",
+      "phones": false
+    },
+    {
+      "name": "Apple",
+      "phones": true
+    },
+    {
+      "name": "HP",
+      "phones": false
+    },
+    {
+      "name": "Microsoft",
+      "phones": false
+    },
+    {
+      "name": "Kingston",
+      "phones": false
+    },
+    {
+      "name": "Samsung",
+      "phones": true
+    },
+    {
+      "name": "Xiaomi",
+      "phones": true
+    },
+    {
+      "name": "Huawei",
+      "phones": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Laptops"
+    },
+    {
+      "name": "Smartphones"
+    },
+    {
+      "name": "Tablets"
+    },
+    {
+      "name": "Audio"
+    },
+    {
+      "name": "Accessories"
+    },
+    {
+      "name": "Computer Components"
+    },
+    {
+      "name": "Other Technology"
+    }
+  ],
+  "conditions": [
+    {
+      "name": "Brand New",
+      "note": "Sealed in box"
+    },
+    {
+      "name": "Pre-owned",
+      "note": "Used and tested"
+    },
+    {
+      "name": "Open Box",
+      "note": "Opened, unused"
+    },
+    {
+      "name": "Refurbished",
+      "note": "Professionally refurbished"
+    }
+  ]
+}

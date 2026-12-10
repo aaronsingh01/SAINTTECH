@@ -1,0 +1,19 @@
+{
+  "name": "MacBook Neo",
+  "brand": "Apple",
+  "category": "Laptops",
+  "processor": "",
+  "ram": "",
+  "storage": "",
+  "display": "",
+  "operating_system": "",
+  "notes": "",
+  "condition": "",
+  "availability": "On request",
+  "visible": false,
+  "description": "",
+  "images": [],
+  "enquiry_note": "",
+  "needs_review": true,
+  "review_note": "Configuration not recorded. Add verified specifications before showing it."
+}

@@ -1,0 +1,19 @@
+{
+  "name": "HP laptop (model to confirm)",
+  "brand": "HP",
+  "category": "Laptops",
+  "processor": "",
+  "ram": "",
+  "storage": "",
+  "display": "",
+  "operating_system": "",
+  "notes": "",
+  "condition": "",
+  "availability": "On request",
+  "visible": false,
+  "description": "",
+  "images": [],
+  "enquiry_note": "",
+  "needs_review": true,
+  "review_note": "Exact model and specifications must be verified before listing."
+}
