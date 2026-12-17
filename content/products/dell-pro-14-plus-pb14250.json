@@ -11,8 +11,13 @@
   "condition": "",
   "availability": "On request",
   "visible": true,
+  "images": [
+    "/assets/uploads/Dell Laptop with Blue Ribbon Display-3.webp",
+    "/assets/uploads/Dell Pro Laptop Studio Showcase-2.webp",
+    "/assets/uploads/Dell Laptop Keyboard and Blue Windows Wallpaper-5.webp",
+    "/assets/uploads/Dell Laptop with Blue Wave Display-4.webp"
+  ],
   "description": "",
-  "images": [],
   "enquiry_note": "",
   "needs_review": false,
   "review_note": ""
