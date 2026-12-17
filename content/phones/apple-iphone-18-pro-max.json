@@ -2,9 +2,16 @@
   "brand": "Apple",
   "model": "iPhone 18 Pro Max",
   "storage": [
-    "256GB"
+    "256GB",
+    "512GB",
+    "1TB"
   ],
-  "colours": [],
+  "colours": [
+    {
+      "name": "BLACK",
+      "hex": "#000000"
+    }
+  ],
   "ram": [],
   "conditions": [
     "Brand New",
@@ -13,8 +20,8 @@
   ],
   "availability": "On request",
   "visible": true,
+  "image": "/assets/uploads/iPhone_18_Pro_Max_Black.webp",
   "description": "",
-  "image": "",
   "needs_review": true,
   "review_note": "Add the colours (and any other storage sizes) you offer for this model."
 }
