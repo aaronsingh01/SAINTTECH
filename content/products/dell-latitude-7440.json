@@ -11,8 +11,13 @@
   "condition": "",
   "availability": "On request",
   "visible": true,
+  "images": [
+    "/assets/uploads/Dell Laptop with Neon Green Wave Wallpaper-2.webp",
+    "/assets/uploads/Futuristic Dell Latitude Neon Showcase-4.webp",
+    "/assets/uploads/Futuristic Dell Laptop Studio Shot-3.webp",
+    "/assets/uploads/Futuristic Dell Latitude Neon Showcase-4.webp"
+  ],
   "description": "",
-  "images": [],
   "enquiry_note": "",
   "needs_review": false,
   "review_note": ""
