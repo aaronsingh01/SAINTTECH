@@ -113,7 +113,9 @@
       el('button', { type: 'button', class: 'link-btn', text: 'Edit', 'aria-label': `Edit ${LABEL[step].toLowerCase()}`, onclick: () => { state.open = step; render(); $('cfg-steps').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }),
     )));
     const colour = m?.colours.find((c) => c.name === state.colour);
-    $('cfg-phone').style.background = colour ? colour.hex : '';
+    const ph = $('cfg-phone');
+    ph.classList.toggle('has-photo', Boolean(m?.image));
+    ph.style.background = m?.image ? `center / contain no-repeat url("${encodeURI(m.image)}"), #0f1511` : colour ? colour.hex : '';
     const ready = Boolean(m) && list.every((s) => state[s]);
     $('cfg-wa').hidden = !ready || !SAINT.hasWhatsApp;
     $('cfg-wa').href = ready ? SAINT.wa(message()) : '#';

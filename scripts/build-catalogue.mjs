@@ -18,9 +18,17 @@ const readDir = (dir) =>
 // Plain text only, trimmed and length-capped. The site renders everything with textContent.
 const text = (v, max = 160) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max) : '');
 const list = (v, max = 20) => (Array.isArray(v) ? v.map((x) => text(x, 60)).filter(Boolean).slice(0, max) : []);
+// Photo paths from the editor. File names may contain spaces, brackets etc. (e.g. "Dell Laptop (2).webp"),
+// so only the folder, the extension and a few unsafe characters are checked.
+const rejected = [];
 const image = (v) => {
-  const s = text(v, 300);
-  return /^\/assets\/(uploads|img)\/[\w./-]+\.(webp|jpe?g|png|avif)$/i.test(s) && !s.includes('..') ? s : '';
+  let s = typeof v === 'string' ? v : v && typeof v === 'object' ? Object.values(v).find((x) => typeof x === 'string') || '' : '';
+  s = s.trim().replace(/^https?:\/\/[^/]+/i, ''); // full URL → site path
+  if (s && !s.startsWith('/')) s = '/' + s;
+  try { s = decodeURI(s); } catch { /* keep as is */ }
+  const ok = s.length <= 300 && /^\/assets\/(uploads|img)\/[^\\<>"'`\u0000-\u001f]+\.(webp|jpe?g|png|avif|gif)$/i.test(s) && !s.includes('..');
+  if (s && !ok) rejected.push(s);
+  return ok ? s : '';
 };
 const hex = (v) => (/^#[0-9a-f]{6}$/i.test(text(v)) ? text(v) : '#8a918c');
 const availability = (v) => (AVAILABILITY.includes(v) ? v : 'On request');
@@ -87,3 +95,4 @@ writeFileSync(
   JSON.stringify({ brands, phoneBrands, categories, conditions, products, phones }, null, 1),
 );
 console.log(`catalogue.json: ${products.length} products, ${phones.length} phone models`);
+for (const r of rejected) console.warn(`Skipped photo (unsupported path or file type): ${r}`);

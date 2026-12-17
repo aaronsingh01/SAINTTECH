@@ -2,7 +2,7 @@
 # Saving here commits to GitHub; Netlify then rebuilds data/catalogue.json and redeploys.
 backend:
   name: github
-  repo: aaronsingh01/SAINTTECH # ← set to the GitHub repo, e.g. DevDarnell/sainttech
+  repo: aaronsingh01/SAINTTECH
   branch: main
 
 site_url: https://sainttech.co.za
@@ -16,6 +16,7 @@ public_folder: /assets/uploads
 media_libraries:
   default:
     config:
+      slugify_filename: true # new uploads get web-safe names, e.g. dell-laptop-studio-profile-3.webp
       transformations:
         raster_image:
           format: webp

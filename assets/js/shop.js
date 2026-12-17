@@ -6,6 +6,7 @@
   const grid = $('shop-grid');
   if (!grid) return;
 
+  const url = (p) => encodeURI(p);
   const el = (tag, props = {}, ...kids) => {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(props)) {
@@ -132,7 +133,7 @@
 
   function card(p) {
     const media = p.images[0]
-      ? el('img', { src: p.images[0], alt: `${p.brand} ${p.name}`, loading: 'lazy', width: 400, height: 300 })
+      ? el('img', { src: url(p.images[0]), alt: `${p.brand} ${p.name}`, loading: 'lazy', width: 400, height: 300 })
       : el('span', { class: 'card-icon' }, icon(p.category));
     return el('li', { class: 'card' },
       el('button', { type: 'button', class: 'card-main', 'aria-label': `${p.brand} ${p.name}: view details`, onclick: () => openProduct(p.id) },
@@ -181,11 +182,11 @@
     $('pd-desc').hidden = !p.description;
     $('pd-specs').replaceChildren(...specRows(p).flatMap(([k, v]) => [el('dt', { text: k }), el('dd', { text: v })]));
     $('pd-media').replaceChildren(
-      p.images.length ? el('img', { src: p.images[0], alt: `${p.brand} ${p.name}` }) : el('span', { class: 'card-icon big' }, icon(p.category)),
+      p.images.length ? el('img', { src: url(p.images[0]), alt: `${p.brand} ${p.name}` }) : el('span', { class: 'card-icon big' }, icon(p.category)),
       ...(p.images.length > 1 ? [el('div', { class: 'pd-thumbs' }, ...p.images.map((src) => el('button', {
         type: 'button', class: 'pd-thumb', 'aria-label': 'Show photo',
-        onclick: () => { $('pd-media').querySelector('img').src = src; },
-      }, el('img', { src, alt: '', loading: 'lazy' }))))] : []),
+        onclick: () => { $('pd-media').querySelector('img').src = url(src); },
+      }, el('img', { src: url(src), alt: '', loading: 'lazy' }))))] : []),
     );
     const wa = $('pd-wa');
     wa.hidden = !SAINT.hasWhatsApp;
