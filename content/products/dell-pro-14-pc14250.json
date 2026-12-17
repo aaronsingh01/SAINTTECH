@@ -10,9 +10,9 @@
   "notes": "",
   "condition": "",
   "availability": "On request",
-  "visible": true,
-  "description": "",
+  "visible": false,
   "images": [],
+  "description": "",
   "enquiry_note": "",
   "needs_review": false,
   "review_note": ""
