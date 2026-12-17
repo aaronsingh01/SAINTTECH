@@ -11,8 +11,13 @@
   "condition": "",
   "availability": "On request",
   "visible": true,
+  "images": [
+    "/assets/uploads/Dell Laptop with Blue Swirl Display-2.webp",
+    "/assets/uploads/Dell Laptop with Windows 11 Desktop-1.webp",
+    "/assets/uploads/Sleek Dell Laptop Studio Close-Up-4.webp",
+    "/assets/uploads/Dell Laptop Studio Profile-3.webp"
+  ],
   "description": "",
-  "images": [],
   "enquiry_note": "",
   "needs_review": false,
   "review_note": ""
